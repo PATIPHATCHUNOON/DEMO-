@@ -1,0 +1,378 @@
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--light-bg);
+}
+
+/* Navbar */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--primary-color) !important;
+}
+.nav-link {
+    font-weight: 500;
+    color: var(--dark-text) !important;
+    transition: color 0.3s;
+}
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+.cart-icon {
+    position: relative;
+}
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Page Sections */
+.page-section {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+.page-section.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Carousel */
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+.carousel-caption {
+    bottom: 100px;
+}
+
+/* Product Card */
+.product-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+.product-card-body {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.product-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.product-price {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: auto;
+}
+
+/* Category Icons */
+.category-icon {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+    border: 1px solid #e5e7eb;
+}
+
+.category-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.icon-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+.category-icon:hover .icon-img {
+    opacity: 1;
+}
+
+
+/* Cart Page */
+.cart-table img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-text);
+    color: white;
+    margin-top: 50px;
+    padding: 40px 0;
+}
+footer a {
+    color: #adb5bd;
+    text-decoration: none;
+}
+footer a:hover {
+    color: white;
+}
+
+/* Product Detail Page */
+.product-detail-image {
+    width: 100%;
+    border-radius: 8px;
+}
+.quantity-selector {
+    width: 80px;
+}
+
+/* Team Members Page */
+.team-member-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 30px;
+    height: 100%;
+}
+.team-member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.team-member-img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+.team-member-info {
+    padding: 20px;
+}
+.team-member-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.team-member-position {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+.team-member-social {
+    display: flex;
+    gap: 10px;
+}
+.team-member-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    color: var(--dark-text);
+    transition: background-color 0.3s, color 0.3s;
+}
+.team-member-social a:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Social media specific colors */
+.team-member-social a.github:hover {
+    background-color: #333;
+}
+.team-member-social a.facebook:hover {
+    background-color: #1877f2;
+}
+.team-member-social a.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+}
+
+/* Responsive Design for Team Members */
+@media (min-width: 992px) {
+    /* Desktop: 4 columns */
+    .team-member-card {
+        margin-bottom: 30px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    /* Tablet: 2 columns */
+    .team-member-card {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Mobile: 1 column */
+    .team-member-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* Auth Modals */
+.modal-content {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.modal-header {
+    border-bottom: 1px solid #f0f0f0;
+    background-color: #f8f9fa;
+    border-radius: 10px 10px 0 0;
+}
+.modal-title {
+    font-weight: 600;
+}
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+/* Profile Page */
+.profile-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.profile-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Orders Page */
+.order-card {
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.order-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+.status-processing {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+.status-shipped {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+.status-delivered {
+    background-color: #d4edda;
+    color: #155724;
+}
+.status-cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Terms and Conditions Page */
+.terms-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.terms-section h4 {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+.terms-section p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+.terms-section ul {
+    padding-left: 20px;
+}
+.terms-section li {
+    margin-bottom: 0.5rem;
+}
+
+/* Edit Profile Page */
+.edit-profile-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.edit-profile-card .card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.form-section {
+    margin-bottom: 2rem;
+}
+.form-section h5 {
+    color: var(--dark-text);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+.tips-card {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--primary-color);
+}
+.tips-card h5 {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.tips-card ul li {
+    margin-bottom: 0.75rem;
+}
